@@ -38,6 +38,24 @@
 +        }
 +    }
 +
++    val fucktick = forks.register("fucktick") {
++        forks = canvas
++        serverDirectory = rootDirectory.dir("canvas-server")
++        serverPatchesDir = rootDirectory.dir("fucktick-server/minecraft-patches")
++        upstream.patchRepo("paperServer") {
++            upstreamRepo = canvas.patchedRepo("paperServer")
++            patchesDir = rootDirectory.dir("fucktick-server/paper-patches")
++            outputDir = rootDirectory.dir("paper-server")
++        }
++
++        upstream.patchRepo("foliaServer") {
++            upstreamRepo = canvas.patchedRepo("foliaServer")
++            excludes = setOf("src/minecraft", "paper-patches", "minecraft-patches", "build.gradle.kts", "build.gradle.kts.patch")
++            patchesDir = rootDirectory.dir("fucktick-server/folia-patches")
++            outputDir = rootDirectory.dir("folia-server")
++        }
++    }
++
 +    activeFork = canvas
  
  
@@ -56,6 +74,8 @@
 +        if (!paperweight.updatingMinecraft.oldForkCommit.isPresent) {
 +            java { srcDir("src/sources/java") }
 +            resources { srcDir("src/sources/resources") }
++            java { srcDir("../fucktick-server/src/main/java") }
++            resources { srcDir("../fucktick-server/src/main/resources") }
 +        }
      }
      test {
@@ -120,20 +140,20 @@
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",
 -            "Implementation-Title" to "Folia",
-+            "Implementation-Title" to "Canvas",
++            "Implementation-Title" to "FuckTick",
              "Implementation-Version" to implementationVersion,
              "Implementation-Vendor" to date,
 -            "Specification-Title" to "Folia",
-+            "Specification-Title" to "Canvas",
++            "Specification-Title" to "FuckTick",
              "Specification-Version" to project.version,
 -            "Specification-Vendor" to "Paper Team",
 -            "Brand-Id" to "papermc:folia",
 -            "Brand-Name" to "Folia",
-+            "Specification-Vendor" to "Canvas Team",
-+            "Brand-Id" to "canvasmc:canvas",
-+            "Brand-Name" to "Canvas",
-+            "Brand-Vendor" to "Canvas Team",
-+            "Brand-Website" to "https://canvasmc.io",
++            "Specification-Vendor" to "Fuck Tick",
++            "Brand-Id" to "ftick:fucktick",
++            "Brand-Name" to "Fuck Tick",
++            "Brand-Vendor" to "Fuck Tick",
++            "Brand-Website" to "https://github.com/bejiihiu/FTick",
              "Build-Number" to (build ?: ""),
              "Build-Time" to buildTime.toString(),
              "Git-Branch" to gitBranch,
