@@ -10,6 +10,18 @@ plugins {
 
 val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
 val canvasMavenPublicUrl = "https://maven.canvasmc.io/public/"
+val fucktickPatchDirectories = listOf(
+    "fucktick-server/paper-patches/base",
+    "fucktick-server/paper-patches/files",
+    "fucktick-server/folia-patches/base",
+    "fucktick-server/folia-patches/files",
+    "fucktick-server/minecraft-patches/base",
+    "fucktick-server/minecraft-patches/sources",
+).map { layout.projectDirectory.dir(it).asFile }
+
+fucktickPatchDirectories.forEach { dir ->
+    check(dir.isDirectory || dir.mkdirs()) { "Unable to create Fuck Tick patch directory: ${dir.absolutePath}" }
+}
 
 paperweight {
     filterPatches = false
@@ -115,6 +127,12 @@ subprojects {
             duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         }
     }
+}
+
+tasks.register("fucktickServerJar") {
+    group = "build"
+    description = "Builds the Fuck Tick server jar from Paper, Folia, Canvas, and fucktick-server sources."
+    dependsOn(":canvas-server:jar")
 }
 
 // patching scripts

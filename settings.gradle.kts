@@ -25,7 +25,7 @@ if (!file(".git").exists()) {
          the FuckTick repository using Git, not download a code
          zip from GitHub.
          
-         See https://github.com/CraftCanvasMC/Canvas/blob/HEAD/CONTRIBUTING.md
+         See https://github.com/bejiihiu/FTick/blob/HEAD/CONTRIBUTING.md
          for further information on building and modifying the upstream base.
         ===================================================
     """.trimIndent()
@@ -35,7 +35,7 @@ if (!file(".git").exists()) {
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "FuckTick"
-for (name in listOf("canvas-api", "canvas-server")) {
+for (name in listOf("canvas-api", "canvas-server", "fucktick-server")) {
     val projName = name.lowercase(Locale.ENGLISH)
     include(projName)
     findProject(":$projName")!!.projectDir = file(name)
